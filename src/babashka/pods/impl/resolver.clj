@@ -130,9 +130,9 @@
    (repo-dir)))
 
 (defn github-url [qsym version]
-  (format
-   "https://raw.githubusercontent.com/babashka/pod-registry/master/manifests/%s/%s/manifest.edn"
-   qsym version))
+  (let [base-url (or (System/getenv "BABASHKA_POD_REGISTRY_URL")
+                     "https://raw.githubusercontent.com/babashka/pod-registry/master/manifests/%s/%s/manifest.edn")]
+    (format base-url qsym version)))
 
 (defn pod-manifest
   [qsym version force?]
